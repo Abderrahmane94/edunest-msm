@@ -17,6 +17,7 @@ import {
   ViewToggle,
 } from '@/components/parent/PeriodPicker';
 import { localToday, monthOf, type PeriodView } from '@/lib/period';
+import { ParentProgramCards } from '@/components/programs/ParentProgramCard';
 
 type Mood = 'happy' | 'sad' | 'tired' | 'excited' | 'calm';
 
@@ -437,6 +438,8 @@ export function ParentFeedPage() {
             </Link>
           </div>
         )}
+
+        {view === 'day' && !isLoading && <ParentProgramCards date={date} childId={childFilter} />}
 
         {content}
       </main>

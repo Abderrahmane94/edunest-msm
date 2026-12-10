@@ -689,6 +689,7 @@
     "teacherCommunication": "إعلانات المدرسة وأحداث قسمك."
   },
   "nav": {
+    "programs": "برنامج اليوم",
     "dashboard": "لوحة التحكم",
     "schools": "المدارس",
     "demos": "العروض التجريبية",
@@ -4645,6 +4646,196 @@
       "your": "حضاناتكم",
       "thisBelongs": "هذه الحضانة تابعة",
       "per": "حسب الحضانة"
+    }
+  },
+  "programs": {
+    "title": "برنامج اليوم",
+    "subtitle": "أنشطة كل قسم، يوماً بيوم.",
+    "teacherSubtitle": "أنشطة قسم {{name}}، يوماً بيوم.",
+    "noClass": "لا يوجد قسم اليوم",
+    "noClassMessage": "يظهر البرنامج عندما يُسند إليك قسم.",
+    "noClasses": "لا توجد أقسام هذه السنة.",
+    "class": "القسم",
+    "today": "اليوم",
+    "previousDay": "اليوم السابق",
+    "nextDay": "اليوم التالي",
+    "pickDay": "اختيار اليوم",
+    "generateDay": "إنشاء برنامج اليوم",
+    "regenerateDayButton": "إعادة إنشاء اليوم",
+    "regenerate": "إعادة الإنشاء",
+    "generateWeek": "إنشاء الأسبوع",
+    "weekDone_zero": "لم يُنشأ أي برنامج.",
+    "weekDone_one": "أُنشئ البرنامج ليوم {{days}}.",
+    "weekDone_two": "أُنشئ البرنامج ليومين: {{days}}.",
+    "weekDone_few": "أُنشئت البرامج لـ {{count}} أيام: {{days}}.",
+    "weekDone_many": "أُنشئت البرامج لـ {{count}} يوماً: {{days}}.",
+    "weekDone_other": "أُنشئت البرامج لـ {{count}} يوم: {{days}}.",
+    "weekNothing": "كل أيام الدراسة في هذا الأسبوع لها برنامج.",
+    "validate": "اعتماد البرنامج",
+    "backToDraft": "إرجاعه إلى مسودة",
+    "status": {
+      "draft": "مسودة",
+      "validated": "معتمد"
+    },
+    "regenerateDay": {
+      "title": "إعادة إنشاء اليوم كاملاً؟",
+      "description": "ستُستبدل الأنشطة المختارة والملاحظات وعلامات «تمّ» لهذا اليوم."
+    },
+    "regenerateValidated": {
+      "title": "هذا البرنامج معتمد",
+      "description": "إعادة إنشائه تستبدل أنشطته وترجعه إلى مسودة: لن يراه الأولياء حتى يُعتمد من جديد."
+    },
+    "empty": {
+      "title": "لا يوجد برنامج لهذا اليوم بعد",
+      "dayOff": "القسم لا يعمل في هذا اليوم",
+      "message": "أنشئ برنامج اليوم: تُختار الأنشطة حسب سنّ الأطفال وهيكل اليوم.",
+      "readOnly": "لم تُحضّره المربّية بعد."
+    },
+    "noActivity": "لا يوجد نشاط مناسب لهذه الفترة: اختر واحداً.",
+    "goal": "الهدف:",
+    "materials": "الأدوات:",
+    "markDone": "تمّ",
+    "markNotDone": "لم يتمّ بعد",
+    "another": "نشاط آخر",
+    "choose": "اختيار النشاط",
+    "note": "ملاحظة",
+    "noteTitle": "ملاحظة على هذه الفترة",
+    "noteHint": "للفريق فقط: الأولياء لا يرون الملاحظات.",
+    "chooseTitle": "اختيار النشاط",
+    "chooseSubtitle": "فترة {{start}}، {{minutes}} دقيقة.",
+    "leaveEmpty": "تركها فارغة",
+    "minutes_zero": "{{count}} د",
+    "minutes_one": "{{count}} د",
+    "minutes_two": "{{count}} د",
+    "minutes_few": "{{count}} د",
+    "minutes_many": "{{count}} د",
+    "minutes_other": "{{count}} د",
+    "age": {
+      "months_zero": "{{count}} شهر",
+      "months_one": "شهر واحد",
+      "months_two": "شهران",
+      "months_few": "{{count}} أشهر",
+      "months_many": "{{count}} شهراً",
+      "months_other": "{{count}} شهر",
+      "years_zero": "{{count}} سنة",
+      "years_one": "سنة",
+      "years_two": "سنتان",
+      "years_few": "{{count}} سنوات",
+      "years_many": "{{count}} سنة",
+      "years_other": "{{count}} سنة"
+    },
+    "category": {
+      "motor": "الحركة",
+      "language": "اللغة",
+      "art": "الفنون التشكيلية",
+      "music": "الموسيقى",
+      "sensory": "الحواس",
+      "autonomy": "الاستقلالية",
+      "discovery": "الاكتشاف",
+      "free_play": "اللعب الحر"
+    },
+    "place": {
+      "indoor": "في الداخل",
+      "outdoor": "في الخارج",
+      "any": "في الداخل أو الخارج"
+    },
+    "pace": {
+      "calm": "هادئ",
+      "active": "حركي"
+    },
+    "need": {
+      "any": "حرّ",
+      "calm": "هادئ",
+      "active": "حركي",
+      "outdoor": "في الخارج"
+    },
+    "routine": {
+      "arrival": "الاستقبال",
+      "snack": "اللمجة",
+      "meal": "الغداء",
+      "nap": "القيلولة",
+      "hygiene": "التغيير وغسل اليدين",
+      "afternoon_snack": "لمجة المساء",
+      "departure": "المغادرة",
+      "custom": "فترة أخرى"
+    },
+    "tabs": {
+      "program": "البرنامج",
+      "template": "هيكل اليوم",
+      "library": "مكتبة الأنشطة"
+    },
+    "parents": {
+      "label": "إظهار البرنامج للأولياء",
+      "hint": "يرى الأولياء برنامج يوم قسم طفلهم بعد اعتماده، دون ملاحظات الفريق."
+    },
+    "template": {
+      "school": "هيكل المدرسة (كل الأقسام)",
+      "schoolHint": "اليوم النموذجي لكل الأقسام. يمكن لقسم أن يكون له هيكله الخاص.",
+      "followsSchool": "هذا القسم يتبع هيكل المدرسة. عند الحفظ سيصبح له هيكله الخاص.",
+      "ownHint": "لهذا القسم هيكله الخاص.",
+      "start": "البداية",
+      "duration": "المدة (د)",
+      "kind": "النوع",
+      "activity": "نشاط",
+      "routine": "لحظة من اليوم",
+      "moment": "اللحظة",
+      "need": "النشاط المطلوب",
+      "labelFr": "الاسم (بالفرنسية)",
+      "labelAr": "الاسم (بالعربية)",
+      "up": "إلى الأعلى",
+      "down": "إلى الأسفل",
+      "remove": "حذف الفترة",
+      "add": "إضافة فترة",
+      "saveForClass": "حفظ لهذا القسم",
+      "saved": "تمّ حفظ الهيكل",
+      "reset": "الرجوع إلى هيكل المدرسة",
+      "resetTitle": "الرجوع إلى هيكل المدرسة؟",
+      "resetDescription": "سيُحذف الهيكل الخاص بهذا القسم. البرامج المُنشأة سابقاً لا تتغيّر."
+    },
+    "library": {
+      "search": "البحث عن نشاط",
+      "category": "الصنف",
+      "allCategories": "كل الأصناف",
+      "source": "المصدر",
+      "allSources": "الكل",
+      "kiddoo": "Kiddoo",
+      "ours": "روضتنا",
+      "hidden": "مخفي",
+      "hide": "إخفاء: لا يُقترح بعد الآن",
+      "show": "اقتراحه من جديد",
+      "add": "نشاط جديد",
+      "addTitle": "نشاط جديد",
+      "editTitle": "تعديل النشاط",
+      "none": "لا يوجد أي نشاط.",
+      "noneHint": "غيّر البحث أو المرشّحات.",
+      "count_zero": "لا يوجد نشاط",
+      "count_one": "نشاط واحد",
+      "count_two": "نشاطان",
+      "count_few": "{{count}} أنشطة",
+      "count_many": "{{count}} نشاطاً",
+      "count_other": "{{count}} نشاط",
+      "deleteTitle": "حذف «{{name}}»؟",
+      "deleteDescription": "لن يُقترح بعد الآن. البرامج السابقة التي استعملته تحتفظ به."
+    },
+    "form": {
+      "nameFr": "الاسم (بالفرنسية)",
+      "nameAr": "الاسم (بالعربية)",
+      "descriptionFr": "طريقة النشاط (بالفرنسية)",
+      "descriptionAr": "طريقة النشاط (بالعربية)",
+      "goalFr": "الهدف (بالفرنسية)",
+      "goalAr": "الهدف (بالعربية)",
+      "materialsFr": "الأدوات (بالفرنسية)",
+      "materialsAr": "الأدوات (بالعربية)",
+      "duration": "المدة (بالدقائق)",
+      "ageMin": "أدنى سن (بالأشهر)",
+      "ageMax": "أقصى سن (بالأشهر)",
+      "place": "المكان",
+      "pace": "الإيقاع"
+    },
+    "parent": {
+      "heading": "برنامج اليوم",
+      "title": "برنامج يوم قسم {{name}}",
+      "activity": "نشاط"
     }
   }
 }

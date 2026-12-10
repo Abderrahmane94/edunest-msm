@@ -26,6 +26,7 @@ const YearRolloverPage = lazyPage('office', () => import('@/pages/admin/YearRoll
 const InventoryPage = lazyPage('office', () => import('@/pages/admin/InventoryPage').then((m) => m.InventoryPage));
 const DocumentsPage = lazyPage('office', () => import('@/pages/admin/DocumentsPage').then((m) => m.DocumentsPage));
 const PlanningPage = lazyPage('office', () => import('@/pages/admin/PlanningPage').then((m) => m.PlanningPage));
+const ProgramsPage = lazyPage('office', () => import('@/pages/admin/ProgramsPage').then((m) => m.ProgramsPage));
 const ClassroomsPage = lazyPage('office', () => import('@/pages/admin/ClassroomsPage').then((m) => m.ClassroomsPage));
 const ClassroomDetailPage = lazyPage('office', () => import('@/pages/admin/ClassroomDetailPage').then((m) => m.ClassroomDetailPage));
 const ChildrenPage = lazyPage('office', () => import('@/pages/admin/ChildrenPage').then((m) => m.ChildrenPage));
@@ -52,6 +53,7 @@ const TeacherAnnouncementsPage = lazyPage('teacher', () => import('@/pages/teach
 const TeacherChildrenPage = lazyPage('teacher', () => import('@/pages/teacher/TeacherChildrenPage').then((m) => m.TeacherChildrenPage));
 const TeacherSuppliesPage = lazyPage('teacher', () => import('@/pages/teacher/TeacherSuppliesPage').then((m) => m.TeacherSuppliesPage));
 const TeacherPlanningPage = lazyPage('teacher', () => import('@/pages/teacher/TeacherPlanningPage').then((m) => m.TeacherPlanningPage));
+const TeacherProgramPage = lazyPage('teacher', () => import('@/pages/teacher/TeacherProgramPage').then((m) => m.TeacherProgramPage));
 const ParentFeedPage = lazyPage('parent', () => import('@/pages/parent/ParentFeedPage').then((m) => m.ParentFeedPage));
 const ParentMessagesPage = lazyPage('parent', () => import('@/pages/parent/ParentMessagesPage').then((m) => m.ParentMessagesPage));
 const ParentAttendancePage = lazyPage('parent', () => import('@/pages/parent/ParentAttendancePage').then((m) => m.ParentAttendancePage));
@@ -99,6 +101,7 @@ import {
   Package,
   FolderOpen,
   CalendarClock,
+  Shapes,
 } from 'lucide-react';
 import { SubstitutionBanner, TeacherClassSwitcher } from '@/components/layout/TeacherClassSwitcher';
 import { usePermissions, type Area } from '@/lib/roles';
@@ -188,6 +191,7 @@ function getAdminNavItems(role: string, can: (area: Area) => boolean): NavItem[]
     { label: 'nav.attendance',    href: '/admin/attendance', icon: ClipboardCheck, area: 'classes', section: 'daily', tab: true },
     { label: 'nav.children',      href: '/admin/children', icon: Baby, area: 'children', section: 'daily', tab: true },
     { label: 'nav.classrooms',    href: '/admin/classrooms', icon: School, area: 'classes', section: 'daily' },
+    { label: 'nav.programs',      href: '/admin/programs', icon: Shapes, area: 'classes', section: 'daily' },
     { label: 'nav.communication', href: '/admin/communication', icon: MessageCircle, area: 'communication', section: 'daily' },
     // The money and the supplies.
     { label: 'nav.finance',       href: '/admin/payments', icon: CreditCard, area: PAYMENT_AREAS, section: 'management', tab: true },
@@ -232,6 +236,7 @@ function SchoolRoute() {
 const teacherNavItems: NavItem[] = [
   { label: 'nav.attendance', href: '/teacher/attendance', icon: ClipboardCheck },
   { label: 'nav.reports', href: '/teacher/reports', icon: FileText },
+  { label: 'nav.programs', href: '/teacher/program', icon: Shapes },
   { label: 'nav.children', href: '/teacher/children', icon: Baby },
   { label: 'nav.supplies', href: '/teacher/supplies', icon: Package },
   { label: 'nav.messages', href: '/teacher/messages', icon: MessageCircle },
@@ -556,6 +561,7 @@ export const routes: RouteObject[] = [
                   { path: 'classrooms', element: <ClassroomsPage /> },
                   { path: 'classrooms/:classroomId', element: <ClassroomDetailPage /> },
                   { path: 'attendance', element: <AttendancePage /> },
+                  { path: 'programs', element: <ProgramsPage /> },
                 ],
               },
               {
@@ -611,6 +617,7 @@ export const routes: RouteObject[] = [
               { path: 'children', element: <TeacherChildrenPage /> },
               { path: 'supplies', element: <TeacherSuppliesPage /> },
               { path: 'planning', element: <TeacherPlanningPage /> },
+              { path: 'program', element: <TeacherProgramPage /> },
               { path: 'messages', element: <TeacherMessagesPage /> },
               { path: 'announcements', element: <TeacherAnnouncementsPage /> },
               { path: 'profile', element: <React.Suspense fallback={null}><ProfilePage /></React.Suspense> },

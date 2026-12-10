@@ -105,6 +105,11 @@ const MODELS_WITHOUT_SCHOOL_ID = new Set([
   'PaymentAuditLog',
   'Notification',
   'PushDevice',
+  // The day's program: Kiddoo's activities belong to no school (the service filters by school
+  // itself); slots and items through their template and program.
+  'Activity',
+  'DayTemplateSlot',
+  'DailyProgramItem',
   // Payment management models (scoped via Branch → School, not direct schoolId)
   'Branch',
   'BranchBillingConfig',

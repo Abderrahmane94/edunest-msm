@@ -189,6 +189,8 @@ model School {
   trialEndsAt     DateTime? @map("trial_ends_at")
   /// The association this school (a club) belongs to: it sees the club's figures.
   associationId   String?   @map("association_id")
+  /// The director's choice: parents see their child's class program of the day (once validated).
+  showProgramToParents Boolean @default(false) @map("show_program_to_parents")
   deletedAt    DateTime?  @map("deleted_at")
   createdAt    DateTime   @default(now()) @map("created_at")
 
@@ -211,6 +213,10 @@ model School {
   expenses       Expense[]
   subscription   SchoolSubscription?
   branches       Branch[]
+  activities       Activity[]
+  hiddenActivities SchoolHiddenActivity[]
+  dayTemplates     DayTemplate[]
+  dailyPrograms    DailyProgram[]
   association    Association? @relation(fields: [associationId], references: [id])
 
   @@index([deletedAt])
@@ -351,6 +357,8 @@ model Classroom {
   // Fees explicitly linked to this classroom (see BranchFeeClassroom).
   feeAssignments    BranchFeeClassroom[]
   substitutions     Substitution[]
+  dayTemplates      DayTemplate[]
+  dailyPrograms     DailyProgram[]
 
   @@index([deletedAt])
   @@index([roomId])
@@ -1596,4 +1604,177 @@ model Order {
 
   @@index([status, createdAt])
   @@map("orders")
+}
+
+// ─── The day's program of a class ────────────────────────────────────────────
+// A library of activities (Kiddoo's own, shared by every school, and each
+// school's), a day template (the school's, which a class may make its own),
+// and each class's program for a day, generated from them and then adjusted.
+
+enum ActivityCategory {
+  motor
+  language
+  art
+  music
+  sensory
+  autonomy
+  discovery
+  free_play
+}
+
+enum ActivityPlace {
+  indoor
+  outdoor
+  any
+}
+
+enum ActivityPace {
+  calm
+  active
+}
+
+/// A moment of the day every day (arrival, meal, nap…) or a slot an activity fills.
+enum ProgramSlotKind {
+  routine
+  activity
+}
+
+/// What an activity slot asks for.
+enum ProgramSlotNeed {
+  any
+  calm
+  active
+  outdoor
+}
+
+enum DailyProgramStatus {
+  draft
+  validated
+}
+
+model Activity {
+  id            String           @id @default(uuid())
+  /// Null: Kiddoo's library, seen by every school and changed only by Kiddoo.
+  schoolId      String?          @map("school_id")
+  /// Kiddoo's activities: a stable key, so the seed can be run again.
+  key           String?          @unique
+  nameFr        String           @map("name_fr")
+  nameAr        String           @map("name_ar")
+  descriptionFr String?          @map("description_fr")
+  descriptionAr String?          @map("description_ar")
+  goalFr        String?          @map("goal_fr")
+  goalAr        String?          @map("goal_ar")
+  materialsFr   String?          @map("materials_fr")
+  materialsAr   String?          @map("materials_ar")
+  category      ActivityCategory
+  ageMinMonths  Int              @map("age_min_months")
+  ageMaxMonths  Int              @map("age_max_months")
+  durationMin   Int              @map("duration_min")
+  place         ActivityPlace    @default(indoor)
+  pace          ActivityPace     @default(calm)
+  isActive      Boolean          @default(true) @map("is_active")
+  deletedAt     DateTime?        @map("deleted_at")
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+
+  school       School?                @relation(fields: [schoolId], references: [id])
+  hiddenBy     SchoolHiddenActivity[]
+  programItems DailyProgramItem[]
+
+  @@index([schoolId, deletedAt])
+  @@map("activities")
+}
+
+/// A Kiddoo activity a school does not want in its programs.
+model SchoolHiddenActivity {
+  schoolId   String   @map("school_id")
+  activityId String   @map("activity_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  school   School   @relation(fields: [schoolId], references: [id])
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@id([schoolId, activityId])
+  @@map("school_hidden_activities")
+}
+
+/// The shape of a day: the school's (classroomId null), or a class's own copy of it.
+model DayTemplate {
+  id          String   @id @default(uuid())
+  schoolId    String   @map("school_id")
+  classroomId String?  @map("classroom_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  school    School            @relation(fields: [schoolId], references: [id])
+  classroom Classroom?        @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  slots     DayTemplateSlot[]
+
+  @@index([schoolId, classroomId])
+  @@map("day_templates")
+}
+
+model DayTemplateSlot {
+  id          String          @id @default(uuid())
+  templateId  String          @map("template_id")
+  position    Int
+  /// "HH:mm"
+  start       String
+  durationMin Int             @map("duration_min")
+  kind        ProgramSlotKind
+  /// A routine moment: arrival, snack, meal, nap, hygiene, afternoon_snack, departure, or custom (its label).
+  routine     String?
+  labelFr     String?         @map("label_fr")
+  labelAr     String?         @map("label_ar")
+  need        ProgramSlotNeed @default(any)
+
+  template DayTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@index([templateId, position])
+  @@map("day_template_slots")
+}
+
+/// A class's program for a day: generated from its template, then adjusted by the teacher.
+model DailyProgram {
+  id            String             @id @default(uuid())
+  schoolId      String             @map("school_id")
+  classroomId   String             @map("classroom_id")
+  date          DateTime           @db.Date
+  status        DailyProgramStatus @default(draft)
+  validatedAt   DateTime?          @map("validated_at")
+  validatedById String?            @map("validated_by_id")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+
+  school    School             @relation(fields: [schoolId], references: [id])
+  classroom Classroom          @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  items     DailyProgramItem[]
+
+  @@unique([classroomId, date])
+  @@index([schoolId, date])
+  @@map("daily_programs")
+}
+
+/// A moment of a day's program: a copy of its template slot, and the activity chosen for it.
+model DailyProgramItem {
+  id          String          @id @default(uuid())
+  programId   String          @map("program_id")
+  position    Int
+  start       String
+  durationMin Int             @map("duration_min")
+  kind        ProgramSlotKind
+  routine     String?
+  labelFr     String?         @map("label_fr")
+  labelAr     String?         @map("label_ar")
+  need        ProgramSlotNeed @default(any)
+  activityId  String?         @map("activity_id")
+  note        String?
+  doneAt      DateTime?       @map("done_at")
+
+  program  DailyProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  activity Activity?    @relation(fields: [activityId], references: [id], onDelete: SetNull)
+
+  @@index([programId, position])
+  @@index([activityId])
+  @@map("daily_program_items")
 }

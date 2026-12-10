@@ -646,6 +646,7 @@
     "teacherCommunication": "Les annonces de l'école et les événements de votre classe."
   },
   "nav": {
+    "programs": "Programme",
     "dashboard": "Tableau de bord",
     "schools": "Écoles",
     "demos": "Démos",
@@ -4444,6 +4445,176 @@
       "your": "vos garderies",
       "thisBelongs": "Cette garderie fait partie",
       "per": "par garderie"
+    }
+  },
+  "programs": {
+    "title": "Programme de la journée",
+    "subtitle": "Les activités de chaque classe, jour après jour.",
+    "teacherSubtitle": "Les activités de la classe {{name}}, jour après jour.",
+    "noClass": "Aucune classe aujourd’hui",
+    "noClassMessage": "Le programme apparaît quand une classe vous est confiée.",
+    "noClasses": "Aucune classe cette année.",
+    "class": "Classe",
+    "today": "Aujourd’hui",
+    "previousDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "pickDay": "Choisir le jour",
+    "generateDay": "Générer la journée",
+    "regenerateDayButton": "Régénérer la journée",
+    "regenerate": "Régénérer",
+    "generateWeek": "Générer la semaine",
+    "weekDone_one": "Programme créé pour {{days}}.",
+    "weekDone_other": "Programmes créés pour {{count}} jours : {{days}}.",
+    "weekNothing": "Tous les jours de classe de la semaine ont déjà un programme.",
+    "validate": "Valider le programme",
+    "backToDraft": "Repasser en brouillon",
+    "status": {
+      "draft": "Brouillon",
+      "validated": "Validé"
+    },
+    "regenerateDay": {
+      "title": "Régénérer toute la journée ?",
+      "description": "Les activités choisies, les notes et les cases « fait » de ce jour seront remplacées."
+    },
+    "regenerateValidated": {
+      "title": "Ce programme est validé",
+      "description": "Le régénérer remplace ses activités et le remet en brouillon : les parents ne le verront plus jusqu’à la prochaine validation."
+    },
+    "empty": {
+      "title": "Pas encore de programme pour ce jour",
+      "dayOff": "La classe ne travaille pas ce jour-là",
+      "message": "Générez la journée : les activités sont choisies selon l’âge des enfants et la trame de la journée.",
+      "readOnly": "L’éducatrice ne l’a pas encore préparé."
+    },
+    "noActivity": "Aucune activité ne convient à ce créneau : choisissez-en une.",
+    "goal": "Objectif :",
+    "materials": "Matériel :",
+    "markDone": "Marquer comme fait",
+    "markNotDone": "Pas encore fait",
+    "another": "Une autre activité",
+    "choose": "Choisir l’activité",
+    "note": "Note",
+    "noteTitle": "Note sur ce créneau",
+    "noteHint": "Pour l’équipe seulement : les parents ne voient pas les notes.",
+    "chooseTitle": "Choisir l’activité",
+    "chooseSubtitle": "Créneau de {{start}}, {{minutes}} min.",
+    "leaveEmpty": "Laisser vide",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "age": {
+      "months_one": "{{count}} mois",
+      "months_other": "{{count}} mois",
+      "years_one": "{{count}} an",
+      "years_other": "{{count}} ans"
+    },
+    "category": {
+      "motor": "Motricité",
+      "language": "Langage",
+      "art": "Arts plastiques",
+      "music": "Musique",
+      "sensory": "Sensoriel",
+      "autonomy": "Autonomie",
+      "discovery": "Découverte",
+      "free_play": "Jeu libre"
+    },
+    "place": {
+      "indoor": "Intérieur",
+      "outdoor": "Extérieur",
+      "any": "Intérieur ou extérieur"
+    },
+    "pace": {
+      "calm": "Calme",
+      "active": "Actif"
+    },
+    "need": {
+      "any": "Libre",
+      "calm": "Calme",
+      "active": "Actif",
+      "outdoor": "Extérieur"
+    },
+    "routine": {
+      "arrival": "Accueil",
+      "snack": "Collation",
+      "meal": "Repas",
+      "nap": "Sieste",
+      "hygiene": "Change et lavage des mains",
+      "afternoon_snack": "Goûter",
+      "departure": "Départ",
+      "custom": "Autre moment"
+    },
+    "tabs": {
+      "program": "Programme",
+      "template": "Trame de la journée",
+      "library": "Bibliothèque"
+    },
+    "parents": {
+      "label": "Montrer le programme aux parents",
+      "hint": "Les parents voient le programme du jour de la classe de leur enfant, une fois validé, sans les notes de l’équipe."
+    },
+    "template": {
+      "school": "Trame de l’école (toutes les classes)",
+      "schoolHint": "La journée type de toutes les classes. Une classe peut avoir la sienne.",
+      "followsSchool": "Cette classe suit la trame de l’école. En enregistrant, elle aura sa propre trame.",
+      "ownHint": "Cette classe a sa propre trame.",
+      "start": "Début",
+      "duration": "Durée (min)",
+      "kind": "Type",
+      "activity": "Activité",
+      "routine": "Moment de vie",
+      "moment": "Moment",
+      "need": "Activité souhaitée",
+      "labelFr": "Nom (français)",
+      "labelAr": "Nom (arabe)",
+      "up": "Monter",
+      "down": "Descendre",
+      "remove": "Retirer le créneau",
+      "add": "Ajouter un créneau",
+      "saveForClass": "Enregistrer pour cette classe",
+      "saved": "Trame enregistrée",
+      "reset": "Revenir à la trame de l’école",
+      "resetTitle": "Revenir à la trame de l’école ?",
+      "resetDescription": "La trame propre à cette classe sera supprimée. Les programmes déjà générés ne changent pas."
+    },
+    "library": {
+      "search": "Rechercher une activité",
+      "category": "Catégorie",
+      "allCategories": "Toutes les catégories",
+      "source": "Origine",
+      "allSources": "Toutes",
+      "kiddoo": "Kiddoo",
+      "ours": "Notre crèche",
+      "hidden": "Masquée",
+      "hide": "Masquer : ne plus la proposer",
+      "show": "La proposer de nouveau",
+      "add": "Nouvelle activité",
+      "addTitle": "Nouvelle activité",
+      "editTitle": "Modifier l’activité",
+      "none": "Aucune activité trouvée.",
+      "noneHint": "Changez la recherche ou les filtres.",
+      "count_one": "{{count}} activité",
+      "count_other": "{{count}} activités",
+      "deleteTitle": "Supprimer « {{name}} » ?",
+      "deleteDescription": "Elle ne sera plus proposée. Les programmes passés qui l’utilisent la gardent."
+    },
+    "form": {
+      "nameFr": "Nom (français)",
+      "nameAr": "Nom (arabe)",
+      "descriptionFr": "Déroulement (français)",
+      "descriptionAr": "Déroulement (arabe)",
+      "goalFr": "Objectif (français)",
+      "goalAr": "Objectif (arabe)",
+      "materialsFr": "Matériel (français)",
+      "materialsAr": "Matériel (arabe)",
+      "duration": "Durée (minutes)",
+      "ageMin": "Âge minimum (mois)",
+      "ageMax": "Âge maximum (mois)",
+      "place": "Lieu",
+      "pace": "Rythme"
+    },
+    "parent": {
+      "heading": "Programme du jour",
+      "title": "Programme du jour de la classe {{name}}",
+      "activity": "Activité"
     }
   }
 }

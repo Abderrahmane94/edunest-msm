@@ -5,3 +5,4 @@ export { TeacherAnnouncementsPage } from './TeacherAnnouncementsPage';
 export { TeacherChildrenPage } from './TeacherChildrenPage';
 export { TeacherSuppliesPage } from './TeacherSuppliesPage';
 export { TeacherPlanningPage } from './TeacherPlanningPage';
+export { TeacherProgramPage } from './TeacherProgramPage';

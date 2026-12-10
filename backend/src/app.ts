@@ -36,6 +36,7 @@ import payrollRoutes from './modules/payroll/payroll.routes';
 import paymentRoutes from './modules/payments';
 import documentRoutes from './modules/documents/documents.routes';
 import planningRoutes from './modules/planning/planning.routes';
+import programRoutes from './modules/programs/programs.routes';
 import associationRoutes from './modules/associations/associations.routes';
 
 const app = express();
@@ -168,6 +169,8 @@ app.use('/api/substitutions', school, substitutionRoutes);
 app.use('/api/cash-desks', school, cashDeskRoutes);
 app.use('/api/documents', school, documentRoutes);
 app.use('/api/planning', school, planningRoutes);
+// The day's program of each class: the activity library, the day template, the programs.
+app.use('/api/programs', school, programRoutes);
 // Everyone reads their own rights (/me), the platform account included.
 app.use('/api/access-profiles', requireSchoolContext({ except: [/^\/me\/?$/] }), accessRoutes);
 app.use('/api/children', school, childrenRoutes);
